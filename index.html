@@ -1,0 +1,72 @@
+<!-- 
+QUICK SETUP INSTRUCTIONS:
+
+1. Copy your entire HTML form
+2. Make these 3 simple changes:
+
+CHANGE #1 - Update the form tag:
+-->
+<form id="quoteForm" netlify data-netlify="true" method="POST" novalidate>
+
+<!-- 
+CHANGE #2 - Add this hidden field right after the opening form tag:
+-->
+<input type="hidden" name="form-name" value="quoteForm">
+
+<!--
+CHANGE #3 - Update the form submission JavaScript:
+Replace the handleSubmit function with this version:
+-->
+<script>
+function handleSubmit(e) {
+    e.preventDefault();
+    
+    // Show loading
+    document.querySelector('.loading').style.display = 'block';
+    document.querySelector('.btn-primary').disabled = true;
+    
+    // Get form data
+    const formData = new FormData(e.target);
+    
+    // Submit to Netlify
+    fetch('/', {
+        method: 'POST',
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(formData).toString()
+    })
+    .then(() => {
+        document.querySelector('.loading').style.display = 'none';
+        document.querySelector('.success-message').style.display = 'block';
+        document.getElementById('referenceNumber').textContent = 'OKA-' + Date.now().toString().slice(-8);
+        document.querySelector('.success-message').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    })
+    .catch((error) => {
+        document.querySelector('.loading').style.display = 'none';
+        document.querySelector('.error-message').style.display = 'block';
+        console.error('Error:', error);
+    });
+}
+</script>
+
+<!-- 
+DEPLOYMENT STEPS:
+
+1. Save your modified HTML file as "index.html"
+2. Go to https://app.netlify.com/drop
+3. Drag and drop your index.html file
+4. Your form is instantly live!
+
+ACCESSING SUBMISSIONS:
+
+1. Create a free Netlify account
+2. Claim your site
+3. Go to Forms tab in Netlify dashboard
+4. All submissions will appear there
+5. Set up email notifications in Form settings
+
+CUSTOM DOMAIN (Optional):
+- In Netlify settings, you can add a custom domain
+- Or use their subdomain: yoursite.netlify.app
+
+That's it! Your form is live and collecting submissions.
+-->
